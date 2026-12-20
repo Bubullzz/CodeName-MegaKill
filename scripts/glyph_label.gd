@@ -21,6 +21,7 @@ func _ready():
 	var r = randf()*2 - 1 # Random [-1,1]
 	var random_dir = Vector2(r, abs(r) -1)
 	random_dir = random_dir.normalized()
+	%Label.label_settings.font_size = value
 	var pos_tween = create_tween().tween_property(self, "position", position + random_dir * travelled_distance, lifetime)
 	var trensparency_tween = create_tween().tween_property(self, "modulate:a",0., lifetime)
 	
@@ -30,6 +31,7 @@ func _ready():
 
 func set_postition(p: Vector2):
 	self.position = p
+
 
 static func base_10_to_7_reversed(k: int) -> String:
 	var base_7 = ""

@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://5ntplykvk5fu" path="res://scenes/ui.tscn" id="4_h5ip5"]
 [ext_resource type="PackedScene" uid="uid://be3p8r6qjxrih" path="res://scenes/goons_manager.tscn" id="5_xvvcp"]
 [ext_resource type="Script" uid="uid://cl484a8d5fshe" path="res://scripts/goons_manager.gd" id="6_hh5oj"]
-[ext_resource type="PackedScene" path="res://scenes/weapons/sniper_rifle.tscn" id="6_xvvcp"]
+[ext_resource type="PackedScene" uid="uid://dcorp3cw25s72" path="res://scenes/weapons/glorbleur.tscn" id="7_hh5oj"]
 [ext_resource type="PackedScene" uid="uid://bscqva3x54vck" path="res://scenes/weapons/revolver.tscn" id="8_vqfsp"]
 
 [node name="Node3D" type="Node3D" unique_id=1353077265]
@@ -16,7 +16,7 @@ transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, -28.541618, 0)
 [node name="Player" parent="." unique_id=278495042 node_paths=PackedStringArray("left_weapon", "right_weapon") instance=ExtResource("2_baglu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.64392, 316.97083, -1.58216)
 left_weapon = NodePath("../Revolver")
-right_weapon = NodePath("../SniperRifle")
+right_weapon = NodePath("../Glorbleur")
 
 [node name="UI" parent="." unique_id=571154096 instance=ExtResource("4_h5ip5")]
 
@@ -27,11 +27,8 @@ script = ExtResource("6_hh5oj")
 transform = Transform3D(-0.1785208, 0.9341297, -0.30908248, 0.46720606, 0.35693368, 0.80889857, 0.8659381, 0, -0.5001512, -92.68346, 46.319603, 0)
 sky_mode = 1
 
-[node name="SniperRifle2" parent="." unique_id=1948452049 instance=ExtResource("6_xvvcp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.50712, -1010.1232, 60.6292)
-
-[node name="SniperRifle" parent="." unique_id=777304911 instance=ExtResource("6_xvvcp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.75356, -520.2484, 30.3146)
-
 [node name="Revolver" parent="." unique_id=59954801 instance=ExtResource("8_vqfsp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -132.73892, 0)
+
+[node name="Glorbleur" parent="." unique_id=1948452049 instance=ExtResource("7_hh5oj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 195.83331, 267.69882, -593.33246)
