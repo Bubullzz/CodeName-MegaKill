@@ -7,6 +7,20 @@
 [ext_resource type="Script" uid="uid://d2vxojyfquhqf" path="res://scripts/components/weapon_data_component.gd" id="5_w070w"]
 [ext_resource type="PackedScene" uid="uid://dwfrfhltyr2b2" path="res://assets/weapons/the_glorper.glb" id="6_6la32"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nywhi"]
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_hxxa5"]
+material = SubResource("StandardMaterial3D_nywhi")
+
+[sub_resource type="Curve" id="Curve_53oqp"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.07357859, 1), 0.0, 0.0, 0, 0, Vector2(0.17725751, 0.96153855), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_w070w"]
+offsets = PackedFloat32Array(0.18213059, 1)
+colors = PackedColorArray(1, 0.050000012, 0.050000012, 1, 1, 0.974, 0.48000002, 1)
+
 [node name="Glorbleur" type="Node3D" unique_id=1948452049]
 script = ExtResource("1_dycjf")
 metadata/_custom_type_script = "uid://cnrgngifamh8n"
@@ -39,3 +53,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010658979, 0, -1.002312)
 
 [node name="the_glorper" parent="WeaponPivot" unique_id=494059712 instance=ExtResource("6_6la32")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.82607484)
+
+[node name="WeaponMuzzle" type="Node3D" parent="." unique_id=333790823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63404346, -6.496678)
+
+[node name="MuzzleParticles" type="CPUParticles3D" parent="." unique_id=836947456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15106201, 0.79267085, -6.694213)
+emitting = false
+amount = 1
+lifetime = 0.09999999999999999
+one_shot = true
+mesh = SubResource("SphereMesh_hxxa5")
+gravity = Vector3(0, 0, 0)
+scale_amount_curve = SubResource("Curve_53oqp")
+color_ramp = SubResource("Gradient_w070w")

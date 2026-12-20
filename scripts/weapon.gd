@@ -9,11 +9,14 @@ signal weapon_shot()
 @onready var shooting_component = $ShootingComponent
 @onready var weapon_data_component = $WeaponDataComponent
 @onready var recoil_component = $RecoilComponent
+@onready var muzzle_particle = $MuzzleParticles
 
 func _ready() -> void:
 	ammo_component.shot.connect(func(): shooting_component.shoot(Global.player.ray))
 	ammo_component.shot.connect(recoil_component.recoil)
 	ammo_component.shot.connect(weapon_shot.emit)
+	ammo_component.shot.connect(func(): if muzzle_particle:
+		muzzle_particle.emitting = true)
 	
 func get_damage():
 	return weapon_data_component.damage
