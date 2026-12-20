@@ -3,6 +3,7 @@ class_name Weapon extends Node3D
 signal weapon_updated(weapon)
 signal hit(damage: float, target: Node3D)
 signal ammo_updated(current_ammo: int, max_ammo: int)
+signal weapon_shot()
 
 @onready var ammo_component = $AmmoComponent
 @onready var shooting_component = $ShootingComponent
@@ -12,6 +13,7 @@ signal ammo_updated(current_ammo: int, max_ammo: int)
 func _ready() -> void:
 	ammo_component.shot.connect(func(): shooting_component.shoot(Global.player.ray))
 	ammo_component.shot.connect(recoil_component.recoil)
+	ammo_component.shot.connect(weapon_shot.emit)
 	
 func get_damage():
 	return weapon_data_component.damage

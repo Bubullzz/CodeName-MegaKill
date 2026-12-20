@@ -8,15 +8,15 @@ signal hit(body) # Used to disply hit marker
 @onready var input_component: InputComponent = $InputComponent
 @onready var move_component: MoveComponent = $MoveComponent
 @onready var dash_component: DashComponent = $DashComponent
+@onready var camera_shake_component: CameraShakeComponent = %CameraShaker
 
 @onready var hurt_box: Area3D = $HurtBox
-@onready var camera: Camera3D = $Camera3D
-@onready var ray: RayCast3D = $Camera3D/Ray
+@onready var camera: Camera3D = %Camera3D
+@onready var ray: RayCast3D = camera.get_node("Ray")
 @export var left_weapon: Weapon
 @export var right_weapon: Weapon
 
 var mouse_sensi = .005
-
 
 func _ready() -> void:
 	Global.player = self
@@ -34,11 +34,17 @@ func _ready() -> void:
 	input_component.right_click_released.connect(func(): right_weapon.stop_shooting_weapon())
 	# Already editor-connected
 	# hurt_box.area_entered.connect(_on_hurtbox_entered)
-	right_weapon.reparent.call_deferred($Camera3D/RightWeaponPos, false)
-	left_weapon.reparent.call_deferred($Camera3D/LeftWeaponPos, false)
+	setup_weapon.call_deferred(right_weapon)
+	setup_weapon.call_deferred(left_weapon)
+	right_weapon.reparent.call_deferred(%Camera3D/RightWeaponPos, false)
+	left_weapon.reparent.call_deferred(%Camera3D/LeftWeaponPos, false)
 	right_weapon.position = Vector3(0,0,0)
 	left_weapon.position = Vector3(0,0,0)
-	
+
+
+func setup_weapon(w: Weapon):
+	w.weapon_shot.connect(func(): camera_shake_component.random_shake_up(w.weapon_data_component.shake_strength))
+
 func handle_goon_collision(goon: Goon) -> void:
 	health_component.damage(goon.damage)
 
@@ -49,8 +55,8 @@ func _on_hurtbox_entered(body: Node3D) -> void:
 
 func mouse_moved(mouse_screen_relative: Vector2) -> void:
 	rotate_y(-mouse_screen_relative.x * mouse_sensi)
-	$Camera3D.rotate_x(-mouse_screen_relative.y * mouse_sensi)
-	$Camera3D.rotation.x = clampf($Camera3D.rotation.x, deg_to_rad(-90), deg_to_rad(90))
+	camera.rotate_x(-mouse_screen_relative.y * mouse_sensi)
+	camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))
 
 func global_to_local_player_3d(vec: Vector3) -> Vector3:
 	return self.global_transform.basis * vec

@@ -31,6 +31,7 @@ weapon = NodePath("..")
 script = ExtResource("5_w070w")
 weapon_name = "AR"
 damage = 25
+shake_strength = 0.2
 metadata/_custom_type_script = "uid://d2vxojyfquhqf"
 
 [node name="WeaponPivot" type="Node3D" parent="." unique_id=737294418]
